@@ -1,0 +1,16 @@
+workload,resource_url,size_bytes,origin_latency_ms,requests,request_share_pct,requested_bytes,request_rank
+sequential,https://learn.university.edu/static/main.css,43008,90.0,148,4.933333333333334,6365184,1
+sequential,https://pypi.org/project/requests/,96256,280.0,148,4.933333333333334,14245888,2
+sequential,https://video.university.edu/media/networking-demo-720p.mp4,44462080,1550.0,148,4.933333333333334,6580387840,3
+sequential,https://cdn.university.edu/images/campus-banner.webp,317440,155.0,147,4.9,46663680,4
+sequential,https://learn.university.edu/api/course/ics/announcements,9216,160.0,147,4.9,1354752,5
+repetitive,https://learn.university.edu/courses/ics/lecture08.pdf,2263040,560.0,680,22.666666666666668,1538867200,1
+repetitive,https://learn.university.edu/static/logo.svg,14336,80.0,666,22.2,9547776,2
+repetitive,https://learn.university.edu/static/app.js,190464,105.0,630,21.0,119992320,3
+repetitive,https://learn.university.edu/courses/ics/index.html,32768,125.0,629,20.966666666666665,20611072,4
+repetitive,https://library.university.edu/articles/cache-replacement.pdf,778240,390.0,34,1.1333333333333333,26460160,5
+mixed,https://developer.mozilla.org/static/assets/main.css,69632,145.0,188,6.266666666666667,13090816,1
+mixed,https://learn.university.edu/static/main.css,43008,90.0,187,6.233333333333333,8042496,2
+mixed,https://learn.university.edu/static/app.js,190464,105.0,185,6.166666666666667,35235840,3
+mixed,https://video.university.edu/media/intro-to-os-720p.mp4,59637760,1800.0,173,5.766666666666667,10317332480,4
+mixed,https://library.university.edu/articles/cache-replacement.pdf,778240,390.0,170,5.666666666666667,132300800,5

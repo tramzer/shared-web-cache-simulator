@@ -1,0 +1,55 @@
+{
+  "python_version": "3.9.6",
+  "policies": [
+    "FIFO",
+    "LRU",
+    "LFU",
+    "CUSTOM"
+  ],
+  "workloads": [
+    "sequential",
+    "repetitive",
+    "mixed"
+  ],
+  "capacities_bytes": [
+    102400,
+    512000,
+    1048576,
+    2097152,
+    5242880,
+    10485760
+  ],
+  "hit_latency_ms": 5,
+  "initial_cache": "empty for every configuration",
+  "warmup_excluded": false,
+  "repetitions": 1,
+  "method": "deterministic full-trace simulation; no random sampling",
+  "custom_policy": "Part 2 rule unchanged; no parameter tuning after experiments",
+  "source_sha256": {
+    "resources.csv": "b2117bca54a566a999cd21333bb34a3dc25e0d0f371cf9aad8bfb7c63d1869e7",
+    "requests_sequential.csv": "7486650b74bc47d98dee38226d464c670181806c8b35e98abcc940cf3d18915c",
+    "requests_repetitive.csv": "6f091f07b83781afdf8fb908c65437c522cd9be96ab414a827f51f55429b0dca",
+    "requests_mixed.csv": "8f8a34f1129cd147cd6467ec5467bb626d9e82d76d8803d97b9707ba0c7a41f8"
+  },
+  "code_sha256": {
+    "run_experiments.py": "b7efc46d9ad2c32bcae66539c85cad3889b03d5181d95b7aa3bd3b07461c6893",
+    "webcache/__init__.py": "0b7664ae113bb84f555ad83f8470a4ca377f7a5559169b2cc23fa83d62e3ec7e",
+    "webcache/__main__.py": "313d2e75207df56a6f40e4e27d694285b1cbb2a893f39ef79afd8e6d00b5961f",
+    "webcache/cache.py": "41f9ea08c1a196542900bb51ff8b9e1667cc1b81bbc5646f04d81848dd01e0c7",
+    "webcache/io.py": "736a2aa85d41d7638aa38cd5afb3502c564dd2a19ceea8a89a1a34884caed557",
+    "webcache/models.py": "384506b5c85951d2338761a68adae5a968fada7cec5fdb14fa00922f1011993c",
+    "webcache/simulation.py": "bb8b46c6e48c47a4030e5c7a6c69f7eb4bd7e77ac76d4d9b3cb1cc095c57d541",
+    "webcache/workloads.py": "036c445edb24b4e74d20de1e27b630b9b4eb6154f2febf58cd72132edb4341ec"
+  },
+  "output_sha256": {
+    "global_results.csv": "772ffcbf24bbcce0faaa411a54d8d1cef492784a6fd63e58308b2a701a39d4c8",
+    "per_client_results.csv": "4aef0ce7dfb0e43cb450c83f9cf2a4ec7f3c910cc46479e581e13c059a014b86",
+    "per_resource_results.csv": "f56142bd1e9b7ead2b90457bebedcade47c72dfb5b22e7f9605e490049793d08",
+    "no_cache_baseline.csv": "a044486b4191265d00fddedf5e0c48407462f72ff35adc89dbbe54c0a767efdb",
+    "policy_comparison_5MiB.csv": "7489923f35dfd7d97d62768c50833b213aa530c5f8eb215096cc7214c3828127",
+    "mixed_clients_5MiB.csv": "66efa630d8beaae4ba3d6ee77f60c921449425e680eb2c7c2426e3808266b958",
+    "policy_winners.csv": "6e497d5b59d0b575f53655d38992484a4507470e6281a4f74aae3c624ba7c60c",
+    "custom_vs_standard.csv": "2f74ef6d4be057bb2e348fbc073581cf4c901c1672a688faf4fbd1501277d55b",
+    "mixed_client_changes_5MiB.csv": "ad1fe1e2bdfe06139a8650c2f5421856eb3b85c1bfd7a3aa36219bf635d6396f"
+  }
+}

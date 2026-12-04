@@ -1,0 +1,205 @@
+Shared Web Cache Simulator: Implementation and Experimentation
+A university network connects multiple users to the Internet through a shared HTTP proxy server. To reduce network traffic and improve response times, the proxy maintains a local cache of previously requested web resources. Design and implement a trace-driven HTTP cache simulator that processes a sequence of HTTP requests from multiple clients and evaluates different cache-management strategies.
+
+You will not implement an actual HTTP proxy or establish network connections. Instead, your simulator will read HTTP request traces from files, simulate the behavior of a shared cache, and measure its impact on network performance.
+
+Your solution must:
+
+Simulate a shared cache: Process HTTP requests from multiple clients using a common cache with limited storage capacity.
+Implement standard caching policies: Implement at least three cache-replacement policies: First-In, First-Out (FIFO), Least Recently Used (LRU), and Least Frequently Used (LFU).
+Measure performance: Calculate cache-hit ratio, network traffic, and average response time, both globally and for individual clients.
+Design a custom policy: Develop and implement an additional caching strategy of your choice.
+Experiment with different workloads: Compare caching policies using three provided HTTP request traces representing sequential, repetitive, and mixed browsing patterns. Investigate the impact of workload characteristics and cache capacity on the effectiveness of each caching policy.
+Analyze trade-offs: Investigate how different caching strategies affect overall performance and individual clients.
+Present your findings: Produce comparative graphs, a short technical report and a prerecorded demonstration video explaining your design, experiments, and conclusions.
+The Simulator
+Your simulator will receive two input files.
+
+Resource metadata: A file (resources.csv) describing the web resources available on origin servers, including their identifiers, sizes, and retrieval latencies.
+HTTP request trace: A chronological sequence of requests made by different clients. Four request traces are provided: requests_reference.csv, requests_sequential.csv, requests_repetitive.csv, requests_mixed.csv.
+The same resource metadata file must be used for all experiments. Your simulator must allow the request trace, cache capacity, and cache replacement policy to be specified as input parameters.
+
+For each request, your simulator must determine whether the requested resource is present in the cache.
+
+Cache hit: The resource is served directly from the cache, resulting in a short response time and no additional origin-server traffic.
+Cache miss: The resource must be retrieved from the origin server. The simulator must decide whether to store it and, if necessary, which existing resources to evict.
+Cache replacement: When insufficient space is available, the selected replacement policy determines which cached resources are removed.
+For simplicity, assume that all requests are cacheable HTTP GET requests, resources remain unchanged during the simulation, and requests are processed sequentially. A resource larger than the cache capacity cannot be stored and must be retrieved from the origin server whenever requested.
+
+The simulator should use a configurable fixed latency for cache hits and the supplied origin latency for cache misses. Each cache miss generates origin traffic equal to the requested resource's size.
+
+Simulation Configuration
+To ensure consistent and reproducible results, your simulator must follow these assumptions:
+
+Cache capacity: Configurable, with two standard configurations:
+100 KiB (102,400 bytes) for implementation validation using the reference trace.
+5 MiB (5,242,880 bytes) for the initial performance comparison using the three provided workloads.
+Cache-hit latency: Fixed at 5 ms for all resources.
+Cache-miss latency: Determined by the origin retrieval latency specified in resources.csv.
+Initial cache: Empty.
+Request processing: Sequential, in chronological order.
+Cache expiration: Disabled. Ignore HTTP Cache-Control directives, including max-age.
+Cacheability: All resources are considered cacheable.
+Oversized resources: Resources larger than the cache capacity cannot be stored.
+Cache Replacement Rules
+Your implementation must support the following policies:
+
+FIFO (First-In, First-Out): Evict the resource that has been in the cache the longest. Cache hits do not affect insertion order.
+LRU (Least Recently Used): Evict the resource that has not been accessed for the longest time.
+LFU (Least Frequently Used): Evict the resource with the fewest accesses since insertion. In case of a tie, evict the least recently used resource. The access counter is initialized to 1 when a resource is inserted into the cache and incremented on every subsequent cache hit. In case of a tie, evict the least recently used resource. If an evicted resource is requested again and reinserted into the cache, its access counter is reset to 1.
+Custom Policy: Design and implement your own cache-replacement strategy. You may consider factors such as resource size, access frequency, recency, retrieval latency, or client fairness. Your policy must be clearly explained, justified, and evaluated against FIFO, LRU, and LFU.
+When inserting a new resource requires more space than is available, evict as many resources as necessary to accommodate it.
+
+All replacement policies must operate under the same cache capacity and simulation assumptions to ensure fair comparisons.
+
+Exploring Different Workloads
+Not all clients use the Internet in the same way. Your simulator must support multiple request traces representing different browsing behaviors.
+
+Consider the following client profiles:
+
+The Repetitive Browser: Frequently accesses a small set of resources, such as the same web pages or images.
+The Media Consumer: Requests large resources, such as videos or high-resolution images, often without revisiting them.
+The Unpredictable Browser: Accesses many different resources with little repetition.
+You will investigate how these behaviors influence the effectiveness of different caching policies.
+
+At least three workloads should be evaluated:
+
+Repetitive workload: A small set of resources is requested repeatedly.
+Sequential workload: Many different resources are requested with limited repetition.
+Mixed workload: Multiple clients exhibit different browsing patterns while sharing the same cache.
+Workload 1 — Sequential
+Input file: requests_sequential.csv
+
+This workload represents an access pattern in which clients request a wide variety of resources, with relatively uniform resource popularity.
+
+The objective is to investigate the effectiveness of caching policies when there is no dominant set of frequently requested resources and when resources compete for limited cache space.
+
+Workload 2 — Repetitive
+Input file: requests_repetitive.csv
+
+This workload represents an access pattern in which clients repeatedly request a small subset of resources. Some resources are significantly more popular than others.
+
+The objective is to investigate how caching policies exploit resource popularity, repeated accesses, and temporal locality.
+
+Workload 3 — Mixed
+Input file: requests_mixed.csv
+
+This workload represents a combination of different browsing behaviors, resource sizes, access frequencies, and access patterns.
+
+The objective is to investigate how caching policies respond to heterogeneous workloads and whether they can effectively accommodate the needs of different clients sharing the same cache.
+
+Workload Characterization
+Before conducting your performance experiments, analyze the three provided request traces to identify their main characteristics.
+
+For each workload, determine:
+
+The total number of requests.
+The number of distinct resources requested.
+The number of distinct clients.
+The distribution of requests across resources.
+The five most frequently requested resources.
+The total volume of requested data.
+The number of requests for resources larger than the cache capacity.
+Present appropriate graphs illustrating the differences between the three workloads.
+
+Use this preliminary analysis to formulate hypotheses about the expected performance of FIFO, LRU, LFU, and your custom caching policy.
+
+You may create additional workloads to test specific hypotheses about cache performance.
+
+Measuring Performance
+Your simulator must calculate the following metrics for each caching policy.
+
+Cache-hit ratio: Percentage of requests served directly from the cache
+Byte-hit ratio: Percentage of requested bytes served from the cache
+Average response time: Average time required to serve a request
+Origin-server traffic: Total bytes retrieved from the origin server
+Per-client performance: Hit ratio and average response time experienced by each client
+Cache evictions: Total number of resources removed from the cache to accommodate newly requested resources.
+Oversized resource requests: Number of requests for resources that exceed the total cache capacity and therefore cannot be stored.
+Average cache utilization: Average percentage of the available cache storage occupied after processing each request.
+These measurements should help you answer questions such as:
+
+Does a higher cache-hit ratio always result in lower network traffic?
+Does the policy that minimizes average response time also minimize network traffic?
+Can a policy improve overall performance while making one client's experience worse
+How does increasing cache capacity affect the relative performance of different policies
+Does the policy with the highest cache-hit ratio also generate the fewest cache evictions
+How does resource size influence cache replacement decisions?
+How do oversized resources affect cache-hit ratio and byte-hit ratio?
+Does the most effective caching policy depend on resource popularity and access patterns?
+The Open Challenge
+Can you design a caching strategy that performs better than conventional policies?
+
+You must define what better means, explain your design decisions, and demonstrate your results experimentally.
+
+You are free to explore factors such as:
+
+Resource size: Should smaller resources receive priority because more of them can fit in the cache?
+Request frequency: Should frequently requested resources remain cached longer?
+Recency: Are recently accessed resources more likely to be requested again?
+Retrieval cost: Should resources that take longer to retrieve receive higher priority?
+Client fairness: Should the cache attempt to distribute its benefits more evenly among clients?
+Adaptive behavior: Can the caching policy adjust dynamically to changing request patterns?
+Your custom strategy may combine several factors or introduce an entirely different approach.
+
+There is no requirement that your strategy outperform FIFO, LRU, and LFU under every workload. Instead, you must identify the conditions under which it performs well, explain why, and acknowledge its limitations.
+
+Your custom policy must be evaluated using the same three provided workloads, cache capacities, and performance metrics as FIFO, LRU, and LFU. Any additional assumptions, parameters, or cache admission rules introduced by your custom policy must be clearly documented.
+You must compare FIFO, LRU, LFU, and your custom policy using using each of the three provided workloads and cache capacities.
+
+For example, you may evaluate cache capacities of 100 KB, 500 KB, 1 MB, 5 MB, and 10 MB.
+
+Your experimental evaluation must consist of the following three experiments.
+
+Impact of Cache Replacement Policies: Evaluate the four caching policies using each of the three provided workloads with a fixed cache capacity of 5 MiB (5,242,880 bytes).
+Impact of Cache Capacity: Investigate how cache capacity influences the performance of the four caching policies.
+Impact on Individual Clients: Using the mixed workload and a cache capacity of 5 MiB, investigate how each caching policy affects individual clients.
+Your experiments should investigate:
+
+Policy comparison: Which policy performs best for each workload?
+Cache capacity: How does performance change as the available cache space increases
+Workload sensitivity: Does the best-performing policy change when browsing patterns change
+Resource popularity: How do access frequency and recency influence the effectiveness of caching policies?
+Resource size: How does caching large resources affect the availability of smaller resources?
+Client fairness: Does optimizing global performance benefit all clients equally?
+Design trade-offs: What advantages and disadvantages does your custom policy introduce?
+Present your results using appropriate graphs, such as cache-hit ratio versus cache capacity, average response time by policy, and per-client performance comparisons.
+
+Your analysis should explain the observed behavior rather than merely report numerical results.
+
+
+Submit the following:
+
+Implementation: A working simulator supporting FIFO, LRU, LFU, and your custom caching policy.
+Experimental results: Performance measurements for FIFO, LRU, LFU, and the custom caching policy across all three provided workloads and six cache capacities. Results must be provided in a structured format, such as CSV, together with the scripts used to conduct the experiments. Technical report (3–4 pages): Explain the custom policy, data structure, experimental methodology, comparative graphs, and conclusions. Your report  must address three central questions:
+
+Which caching policy performed best, and according to which performance metric?
+How did the characteristics of the workloads influence the performance of the caching policies?
+How did increasing cache capacity affect the relative performance of the policies?
+Did improvements in overall cache performance benefit all clients equally?
+What trade-offs did your custom caching strategy introduce?Reference Trace
+Use the provided resources.csv and requests_reference.csv files to implement and validate your caching simulator.
+
+Your implementation must use the following configuration:
+Cache capacity: 100 KiB (102,400 bytes).
+Cache-hit latency: 5 ms.
+Cache-miss latency: The origin retrieval latency specified in resources.csv.
+Initial cache: Empty.
+Request processing: Sequential, in chronological order.
+Cache expiration: Disabled. Ignore HTTP Cache-Control directives, including max-age.
+Cacheability: All resources are considered cacheable.
+Oversized resources: Resources exceeding the cache capacity are never stored.
+Replacement policies: FIFO, LRU, and LFU.
+LFU tie-breaking: Evict the least recently used resource among those with the lowest frequency.
+For each request, determine whether it is a cache hit or miss, update the cache contents, and record any evictions.
+
+Calculate the cache-hit ratio, byte-hit ratio, average response time, and origin-server traffic.
+
+Compare your results against the provided reference outputs to verify your implementation.
+
+create hte project based on these criteria that mmust be fully met
+Correctness of the cache simulator and standard policies: 30%
+Performance measurements and experimental testing: 20%
+Design and justification of the custom policy: 20%
+Analysis, visualizations, and interpretation of results: 20%
+Code quality and documentation: 10%

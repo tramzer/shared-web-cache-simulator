@@ -1,0 +1,2 @@
+# Optional plotting dependency; simulation and CSV-only analysis use the standard library.
+matplotlib==3.9.4

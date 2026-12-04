@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "configurations": 72,
+  "client_rows": 432,
+  "resource_rows": 1512,
+  "audited_requests": 216000,
+  "no_eviction_oracle_runs": 12,
+  "checks": [
+    "complete unique configuration grid",
+    "every request's cache state and byte limit",
+    "hit/miss consistency and admission",
+    "global and per-client metrics reconstructed from events",
+    "independent first-miss oracle when all cacheable resources fit"
+  ],
+  "reference_field_comparisons": 450
+}

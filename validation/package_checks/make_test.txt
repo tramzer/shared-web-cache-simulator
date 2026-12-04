@@ -1,0 +1,47 @@
+"python3" -m unittest discover -s tests -v
+test_age_reduces_an_unused_entrys_priority (test_custom_policy.CustomPolicyTests) ... ok
+test_equal_scores_break_ties_by_lru (test_custom_policy.CustomPolicyTests) ... ok
+test_frequency_can_outweigh_recency (test_custom_policy.CustomPolicyTests) ... ok
+test_frequency_resets_after_eviction (test_custom_policy.CustomPolicyTests) ... ok
+test_hit_latency_changes_the_saved_latency (test_custom_policy.CustomPolicyTests) ... ok
+test_latency_can_outweigh_recency (test_custom_policy.CustomPolicyTests) ... ok
+test_size_can_outweigh_recency (test_custom_policy.CustomPolicyTests) ... ok
+test_zero_bytes_and_nonpositive_savings_are_defined (test_custom_policy.CustomPolicyTests) ... ok
+test_audit_rejects_incorrect_client_total (test_experiments.ExperimentTests) ... ok
+test_audit_rejects_incorrect_origin_total (test_experiments.ExperimentTests) ... ok
+test_duplicate_capacities_do_not_silently_duplicate_results (test_experiments.ExperimentTests) ... ok
+test_independent_no_eviction_oracle_and_complete_grid (test_experiments.ExperimentTests) ... ok
+test_duplicate_resources_are_rejected (test_io.InputTests) ... ok
+test_equal_timestamps_preserve_client_order (test_io.InputTests) ... ok
+test_extra_metadata_is_ignored_and_cache_control_does_not_filter_resources (test_io.InputTests) ... ok
+test_invalid_size_and_latency_are_rejected (test_io.InputTests) ... ok
+test_invalid_timestamp_and_non_get_are_rejected (test_io.InputTests) ... ok
+test_missing_columns_are_rejected (test_io.InputTests) ... ok
+test_missing_values_are_rejected (test_io.InputTests) ... ok
+test_out_of_order_requests_are_rejected (test_io.InputTests) ... ok
+test_resource_identity_includes_host_and_scheme (test_io.InputTests) ... ok
+test_unknown_resource_is_rejected (test_io.InputTests) ... ok
+test_empty_trace_has_zero_metrics (test_simulation.MeasurementTests) ... ok
+test_hit_latency_is_configurable_and_not_added_to_miss_latency (test_simulation.MeasurementTests) ... ok
+test_invalid_capacity_policy_and_latency_are_rejected (test_simulation.MeasurementTests) ... ok
+test_metrics_and_shared_cache_with_hand_calculated_example (test_simulation.MeasurementTests) ... ok
+test_zero_byte_resource_has_defined_byte_ratio (test_simulation.MeasurementTests) ... ok
+test_each_run_starts_with_an_empty_cache (test_simulation.PolicyTests) ... ok
+test_fifo_hits_do_not_change_insertion_order (test_simulation.PolicyTests) ... ok
+test_lfu_breaks_frequency_ties_by_recency (test_simulation.PolicyTests) ... ok
+test_lfu_frequency_resets_when_reinserted (test_simulation.PolicyTests) ... ok
+test_lfu_keeps_more_frequent_resource_even_if_older (test_simulation.PolicyTests) ... ok
+test_lru_hits_update_recency_but_not_display_order (test_simulation.PolicyTests) ... ok
+test_multiple_evictions_are_counted_individually (test_simulation.PolicyTests) ... ok
+test_repeated_oversized_requests_leave_cache_unchanged (test_simulation.PolicyTests) ... ok
+test_resource_equal_to_capacity_can_be_cached (test_simulation.PolicyTests) ... ok
+test_every_supplied_reference_field (test_simulation.ReferenceTests) ... ok
+test_reference_aggregate_metrics (test_simulation.ReferenceTests) ... ok
+test_empty_trace_and_zero_bytes (test_workloads.WorkloadTests) ... ok
+test_invalid_capacity_is_rejected (test_workloads.WorkloadTests) ... ok
+test_small_trace_has_hand_calculated_counts_bytes_and_reuse (test_workloads.WorkloadTests) ... ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 0.011s
+
+OK

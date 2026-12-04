@@ -1,0 +1,4 @@
+policy,capacity_bytes,hit_latency_ms,requests,hits,misses,hit_ratio_pct,requested_bytes,hit_bytes,byte_hit_ratio_pct,origin_bytes,total_response_ms,average_response_ms,evictions,oversized_requests,average_cache_utilization_pct
+FIFO,102400,5.0,15,3,12,20.0,512000,90112,17.6,421888,1430.0,95.33333333333333,10,0,77.2
+LRU,102400,5.0,15,3,12,20.0,512000,108544,21.2,403456,1385.0,92.33333333333333,10,0,79.06666666666666
+LFU,102400,5.0,15,4,11,26.666666666666668,512000,141312,27.6,370688,1265.0,84.33333333333333,8,0,82.4

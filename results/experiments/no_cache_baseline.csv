@@ -1,0 +1,4 @@
+workload,requests,hits,misses,requested_bytes,hit_bytes,origin_bytes,total_response_ms,hit_ratio_pct,byte_hit_ratio_pct,average_response_ms
+sequential,3000,0,3000,15836925952,0,15836925952,1070450.0,0.0,0.0,356.81666666666666
+repetitive,3000,0,3000,4380107776,0,4380107776,738600.0,0.0,0.0,246.2
+mixed,3000,0,3000,14038665216,0,14038665216,999125.0,0.0,0.0,333.0416666666667

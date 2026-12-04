@@ -1,0 +1,20 @@
+{
+  "analysis": "Input characterization only; no policy experiments",
+  "source_sha256": {
+    "resources.csv": "b2117bca54a566a999cd21333bb34a3dc25e0d0f371cf9aad8bfb7c63d1869e7",
+    "requests_sequential.csv": "7486650b74bc47d98dee38226d464c670181806c8b35e98abcc940cf3d18915c",
+    "requests_repetitive.csv": "6f091f07b83781afdf8fb908c65437c522cd9be96ab414a827f51f55429b0dca",
+    "requests_mixed.csv": "8f8a34f1129cd147cd6467ec5467bb626d9e82d76d8803d97b9707ba0c7a41f8"
+  },
+  "capacities_bytes": [
+    102400,
+    512000,
+    1048576,
+    2097152,
+    5242880,
+    10485760
+  ],
+  "top_five_tie_break": "URL ascending",
+  "reuse_gap": "Difference between successive request positions of the same URL",
+  "upper_bounds": "Exclude oversized requests only; ignore compulsory misses and competition"
+}

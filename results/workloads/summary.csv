@@ -1,0 +1,4 @@
+workload,requests,distinct_resources,distinct_clients,requested_bytes,top_five_share_pct,unique_resource_bytes,repeat_requests,median_reuse_gap_requests,reuse_within_5_requests_pct
+sequential,3000,21,6,15836925952,24.6,110490624,2979,3,50.52030882846593
+repetitive,3000,21,6,4380107776,87.96666666666667,110490624,2979,4,61.39644175897952
+mixed,3000,21,6,14038665216,30.1,110490624,2979,12,28.264518294729776

@@ -1,0 +1,144 @@
+SHARED WEB CACHE SIMULATOR
+Expanded presentation script
+
+Team: Tom Gao, Ramina Bolatova, Jiahua Wang
+Responsibility allocation: equal shares, with Ramina as technical lead.
+Live-demo actions are presenter cues, separate from the spoken text.
+
+SLIDE 01: Shared Web Cache Simulator
+
+We developed a trace-driven simulator to study how one shared web cache serves requests from multiple clients. It reads recorded HTTP requests and resource metadata, so it models caching without running a real proxy or making network connections.
+
+We compare FIFO, LRU, LFU, and our custom policy. We will explain the implementation, demonstrate actual trace processing, and compare the results across workloads, capacities, and individual clients.
+
+
+SLIDE 02: A configurable simulator with measurable outputs
+
+The simulator takes a resource metadata file, a chronological request trace, a replacement policy, and a cache capacity. The hit latency is configurable, and we use five milliseconds throughout the experiments.
+
+Its main features are shared storage, four replacement policies, automatic eviction of as many entries as necessary, and safe bypass for resources larger than capacity. It reports cache-hit ratio, origin traffic, and average response time both globally and per client. JSON summaries and request-by-request CSV logs make the behavior inspectable.
+
+
+SLIDE 03: Every client shares one cache
+
+Every request first looks up its resource URL in the same cache, regardless of which client requested it. A hit costs five milliseconds and generates no origin traffic. On a miss, the simulator charges the resource’s origin latency and full size.
+
+FIFO chooses the oldest insertion, while LRU chooses the oldest last access. LFU chooses the lowest count and breaks ties by least recent use. Counts begin at one and reset after eviction and reinsertion. An oversized resource always misses and leaves existing contents unchanged.
+
+
+SLIDE 04: A dictionary stores the shared cache state
+
+The main structure is an insertion-ordered dictionary from the exact resource URL to a CacheEntry. The entry points to immutable resource metadata and stores its insertion index, last-access index, and frequency. A separate used-bytes counter enforces the capacity.
+
+Resource and Request records keep input data distinct from mutable cache state. Global and per-client accumulators record measurements. Request indices break timestamp ties deterministically. All runs start empty, ignore expiration, and admit every fitting miss. We use straightforward scans for LRU, LFU, and CUSTOM victim selection because the supplied metadata contains only twenty-one resources.
+
+
+SLIDE 05: CUSTOM values latency saved per byte
+
+Our custom policy targets lower global average response time. Its score is frequency times latency saved, divided by size and age. Frequency rewards reuse, saved latency represents the delay avoided by a hit, size measures storage cost, and age counts requests since the last access.
+
+We evict the smallest score and break ties by least recent use. Saved latency cannot be negative, and size and age use a minimum denominator of one. Every fitting miss is still admitted. The rule uses no future requests or tuning after the experiment. It is a latency heuristic, so it does not guarantee minimum traffic or equal benefits for every client.
+
+
+SLIDE 06: Validate before comparing policies
+
+Before comparing performance, we validated the implementation against the supplied fifteen-request reference trace at one hundred kibibytes. The validator checks ten fields for every request under each standard policy, giving four hundred and fifty exact comparisons.
+
+All reference fields match, and all forty-one unit tests pass. FIFO and LRU each produce three hits on the reference trace, while LFU produces four. The tests also cover frequency resets, multiple evictions, oversized resources, custom scoring, and client accounting.
+
+
+SLIDE 07: Run a workload from the command line
+
+PRESENTER ACTION: Open a terminal in the extracted project folder. Run the mixed-workload command in live_demo_commands.txt. Show the global JSON, then the clients array. Keep this slide available as a reference, rather than presenting the slide itself as a live execution.
+
+I will now run the simulator on the mixed trace using CUSTOM and a five-mebibyte cache. The command selects the two input files and saves both a JSON summary and a detailed CSV request log.
+
+The run processes three thousand requests and records two thousand five hundred and one hits. It produces two hundred forty-seven evictions, thirteen billion three hundred eighteen million forty-one thousand six hundred origin bytes, and a mean response time of 172.565 milliseconds. The JSON also contains a separate record for each client.
+
+
+SLIDE 08: Follow the cache request by request
+
+PRESENTER ACTION: Run the reference command in live_demo_commands.txt. Open results/demo/reference_steps.csv and point to requests 4, 6, and 9. The A–E aliases on the slide correspond to the supplied reference answer key.
+
+To make the individual decisions visible, I will also run the small reference trace using LFU and a one-hundred-kibibyte cache. This table shows the first nine requests from the actual run.
+
+The first three requests miss and insert A, B, and C. Requests four and five hit A and B, so both frequencies become two. At request six, D needs room and LFU removes C, which has the lowest frequency. Request eight replaces D with C. At request nine, E needs enough space to trigger two evictions, C and then B. The complete fifteen-request run ends with four hits, 370,688 origin bytes, and an average response time of 84.33 milliseconds.
+
+
+SLIDE 09: Calculate the metrics from request totals
+
+Cache-hit ratio means the share of requests that the cache serves locally. For the mixed CUSTOM run, we divide 2,501 hits by 3,000 requests and multiply by one hundred, giving 83.37 percent.
+
+Network traffic here means bytes fetched from origin servers. We add the requested resource size for each of the 499 misses, giving 13,318,041,600 bytes. A hit adds zero origin bytes. For mean response time, we divide the total modeled delay of 517,695 milliseconds by 3,000 requests, giving 172.565 milliseconds.
+
+The same definitions apply to a client, but we use only that client’s requests. For example, student-01 has 657 hits out of 720 requests, so its hit ratio is 91.25 percent.
+
+
+SLIDE 10: Report global and individual-client statistics
+
+This table gives all six clients’ results under CUSTOM on mixed at five mebibytes. It shows request counts, hits, hit ratios, exact origin bytes, and average response times. The global row uses all three thousand requests.
+
+Client 02 has the highest hit ratio at about 93.20 percent and a mean response near 51.61 milliseconds. Clients 03 and 04 remain much slower, partly because their many oversized video requests cannot benefit from caching. Client traffic adds to the global total. Global ratios and response times must use the combined request totals, rather than an unweighted average of client percentages or means.
+
+
+SLIDE 11: The workloads have different reuse patterns
+
+Each experimental trace contains three thousand requests, twenty-one resources, and six clients, but the request patterns differ. This graph compares the proportion of requests going to the five most popular resources.
+
+Sequential is relatively uniform, with 24.60 percent in the top five. Repetitive is highly concentrated at 87.97 percent. Its four hottest resources account for 86.83 percent of all requests. Mixed has 30.10 percent in the top five and combines different client behaviors with weaker short-gap reuse.
+
+These characteristics motivate different expectations. Concentrated reuse should help frequency and recency policies, while large admissions and heterogeneous demand create more competition for storage.
+
+
+SLIDE 12: The experiment grid contains 72 runs
+
+We evaluate four policies on three workloads at six capacities, giving seventy-two configurations. The capacities are one hundred and five hundred kibibytes, then one, two, five, and ten mebibytes.
+
+Every run starts empty, uses the same resource metadata and five-millisecond hit latency, and processes the complete trace. The audit checks 216,000 request states and reconciles global and client measurements. A fresh run reproduces all nine principal CSV files exactly. The analysis includes a policy comparison at five mebibytes, a capacity comparison, and a mixed-workload client comparison.
+
+
+SLIDE 13: CUSTOM lowers latency on every workload
+
+At five mebibytes, CUSTOM has the lowest mean response time on all three workloads. Relative to LFU, the reductions are 11.80 percent on sequential, 7.53 percent on repetitive, and 6.57 percent on mixed. It also beats FIFO and LRU in each of these comparisons.
+
+Repetitive’s small hot set fits together at this capacity, so every policy performs well. On sequential, protecting useful small resources gives CUSTOM a larger advantage. The graph also shows that FIFO slightly outperforms LRU on mixed, so recency alone does not always choose the best entries.
+
+
+SLIDE 14: Capacity changes which resources can enter
+
+More capacity generally improves performance, but the sequential workload shows an exception between one and two mebibytes. A large lecture file changes from oversized bypass to mandatory admission, and its insertions displace smaller useful resources.
+
+Under CUSTOM, that file’s requests cause 791 individual evictions for only eight hits. Mean response time rises from 267.88 to 273.07 milliseconds. By contrast, repetitive improves sharply at five mebibytes because its popular lecture file and the other hot resources fit.
+
+At ten mebibytes, all nineteen non-video resources fit together and there are no evictions, so all policies tie. Both videos remain oversized at every tested capacity.
+
+
+SLIDE 15: More hits can still mean more network traffic
+
+This mixed-workload comparison separates request hits, bytes, latency, and evictions. CUSTOM produces 2,501 hits, compared with FIFO’s 2,085. Despite those 416 extra hits, CUSTOM fetches 8,268,800 more bytes from origin.
+
+The reason is that hits have different sizes. FIFO’s hits cover more total bytes, while CUSTOM’s score favors latency benefit per byte. CUSTOM reduces mean latency from 191.44 to 172.57 milliseconds and makes fewer evictions, but it does not minimize traffic. We therefore need several metrics to judge a caching strategy.
+
+
+SLIDE 16: A better average can hide slower clients
+
+Looking at each client exposes another trade-off. CUSTOM improves every client’s mean latency relative to FIFO and LRU. Compared with LFU, however, client 01 becomes 8.40 percent slower and client 02 becomes 1.99 percent slower.
+
+The other four clients improve enough to lower the global average. This shows that a global improvement can make some individuals worse off. The custom score has no explicit client quota or fairness objective, and which resources miss matters as well as how many misses occur.
+
+
+SLIDE 17: Three members share the work equally
+
+Our responsibility allocation gives each member one third of the workload, with Ramina Bolatova as technical lead. Tom Gao covers the core simulator, input handling, standard policies, command-line interface, and reference validation.
+
+Ramina’s main technical responsibilities are the custom-policy design, shared data structures, metric integration, and overall technical review. Jiahua Wang covers experiment execution, comparative graphs, client analysis, and report and presentation preparation. All three members share final checking and demonstration rehearsal.
+
+
+SLIDE 18: CUSTOM wins latency, with trade-offs
+
+CUSTOM wins mean latency and hit ratio in all fifteen workload-capacity comparisons below ten mebibytes. At ten mebibytes, the policies tie. Its advantages come with traffic and client trade-offs, and mandatory admission can still cause expensive replacement.
+
+The project provides working source code, build and run instructions, experiment scripts and structured CSV measurements, comparative graphs, a four-page technical report, and a prerecorded demonstration. This expanded presentation and script can also guide the live explanation and a new recording.
+
+The conclusions apply to three deterministic traces and six capacities. The modeled response time excludes the CPU cost of choosing victims, so these results do not establish a universally best policy for unseen web traffic.
+

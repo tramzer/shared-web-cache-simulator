@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "capacity_bytes": 102400,
+  "hit_latency_ms": 5,
+  "requests_checked_per_policy": {
+    "FIFO": 15,
+    "LRU": 15,
+    "LFU": 15
+  },
+  "fields_checked_per_request": 10,
+  "field_comparisons": 450,
+  "comparison": "Exact match against all supplied per-request CSV fields"
+}

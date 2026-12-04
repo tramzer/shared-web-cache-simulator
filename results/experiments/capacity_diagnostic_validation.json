@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "configurations_reproduced": 2,
+  "requests_rechecked": 6000,
+  "purpose": "Supplementary eviction attribution for the observed non-monotonic capacity result",
+  "comparison": "All original global metrics reproduced exactly within numerical tolerance"
+}

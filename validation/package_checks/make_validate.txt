@@ -1,0 +1,5 @@
+"python3" validate_reference.py
+PASS FIFO: 15 requests, all 10 fields match; hits=3, hit ratio=20.00%, byte-hit ratio=17.60%, origin=421888 bytes, average response=95.33 ms
+PASS LRU: 15 requests, all 10 fields match; hits=3, hit ratio=20.00%, byte-hit ratio=21.20%, origin=403456 bytes, average response=92.33 ms
+PASS LFU: 15 requests, all 10 fields match; hits=4, hit ratio=26.67%, byte-hit ratio=27.60%, origin=370688 bytes, average response=84.33 ms
+Validation results saved to /Users/ramy/Documents/Codex/2026-12-02/continue-my-when-power-grid-operators/work/single archive check r0vpuqd7/shared-web-cache-simulator/results/reference

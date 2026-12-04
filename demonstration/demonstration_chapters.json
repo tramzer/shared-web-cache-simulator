@@ -1,0 +1,135 @@
+{
+  "narration": "Synthetic macOS Samantha",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 12,
+  "duration_seconds": 346.271333,
+  "chapters": [
+    {
+      "number": 1,
+      "title": "A shared cache, four policies",
+      "start_seconds": 0.0,
+      "duration_seconds": 23.916667,
+      "narration": [
+        "This demonstration explains the shared web cache simulator, runs its validation and command line interface, and presents the experimental findings.",
+        "The program reads recorded requests. It does not create a real proxy or make network connections.",
+        "All clients use one cache. We compare first in first out, least recently used, least frequently used, and a custom strategy."
+      ]
+    },
+    {
+      "number": 2,
+      "title": "How one request is processed",
+      "start_seconds": 23.916667,
+      "duration_seconds": 35.5,
+      "narration": [
+        "Each cache entry stores its resource, insertion index, last access index, and frequency. A separate counter tracks occupied bytes.",
+        "A hit costs five milliseconds. A miss costs the supplied origin latency and generates traffic equal to the resource size.",
+        "First in first out ignores hits when choosing insertion age. Least recently used chooses the oldest access.",
+        "Least frequently used chooses the smallest count, with least recent use breaking ties. Counts reset on reinsertion.",
+        "A fitting miss may evict several entries. Oversized requests do not evict anything."
+      ]
+    },
+    {
+      "number": 3,
+      "title": "CUSTOM: latency benefit per byte",
+      "start_seconds": 59.416667000000004,
+      "duration_seconds": 39.25,
+      "narration": [
+        "The custom policy ranks entries by frequency times latency saved, divided by resource size and age.",
+        "Frequency rewards reuse. The saved latency measures the cost avoided by a hit. Dividing by size values storage efficiency, and dividing by age reduces priority as a resource goes unused.",
+        "The smallest score is evicted, with least recent use breaking ties. Zero sizes and ages use a denominator of one.",
+        "There is no future request information, parameter tuning after the experiments, or special admission filter.",
+        "This is a heuristic for latency. It does not guarantee minimum traffic or equal benefits for clients."
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Validate before comparing policies",
+      "start_seconds": 98.666667,
+      "duration_seconds": 32.166667,
+      "narration": [
+        "Here is output captured from the working project. All forty one tests pass.",
+        "The reference validator checks fifteen requests for each standard policy, including each eviction, cache state, response time, cumulative hits, and origin traffic.",
+        "All four hundred and fifty reference fields match. First in first out and least recently used get three hits; least frequently used gets four.",
+        "Additional tests cover frequency resets, oversized resources, multiple evictions, client accounting, and the custom score."
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Run the simulator from the terminal",
+      "start_seconds": 130.833334,
+      "duration_seconds": 35.166667,
+      "narration": [
+        "This command selects the resource metadata, mixed request trace, custom policy, and a capacity of five million, two hundred forty two thousand, eight hundred eighty bytes, which is five mebibytes.",
+        "The displayed values are selected fields from the actual JSON output.",
+        "The run processes three thousand requests, records two thousand five hundred and one hits, and gives a mean response time of about one hundred seventy two point five seven milliseconds.",
+        "The interface can also save JSON summaries and per request CSV logs. It reports each client's performance separately."
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Reproduce the full experiment grid",
+      "start_seconds": 166.000001,
+      "duration_seconds": 36.0,
+      "narration": [
+        "The experiment script runs all four policies on all three traces at six capacities, from one hundred kibibytes to ten mebibytes.",
+        "Every run starts empty, uses the same metadata, and processes the entire trace with a five millisecond hit latency.",
+        "The audit checks two hundred sixteen thousand request states and reconciles global and client metrics.",
+        "For this recording, the experiment script was run again in a separate directory. All nine main CSV files exactly match the earlier results by their hashes.",
+        "The plotting script produces eight comparative figures from those verified CSVs."
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Which policy performed best?",
+      "start_seconds": 202.000001,
+      "duration_seconds": 35.666667,
+      "narration": [
+        "At five mebibytes, the custom policy has the lowest mean response time on all three workloads.",
+        "Compared with least frequently used, latency falls by eleven point eight percent on sequential, seven point five three percent on repetitive, and six point five seven percent on mixed.",
+        "The repetitive trace concentrates most requests in four resources that fit together, so all policies do well.",
+        "A higher hit ratio does not always save more bytes. On mixed, the custom policy has four hundred sixteen more hits than first in first out, but retrieves about eight point three million additional bytes."
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Capacity changes admission and competition",
+      "start_seconds": 237.666668,
+      "duration_seconds": 39.166667,
+      "narration": [
+        "More capacity usually improves performance, but the curves show an important exception.",
+        "On sequential, moving from one to two mebibytes makes a large lecture file eligible for mandatory admission.",
+        "Under the custom policy its requests cause seven hundred ninety one evictions and produce only eight hits. Mean latency increases from two hundred sixty seven point eight eight to two hundred seventy three point zero seven milliseconds.",
+        "At ten mebibytes, all nineteen non video resources fit together and there are no evictions. All policies therefore tie.",
+        "The two videos exceed every tested capacity, so they continue to miss and dominate much of the origin traffic."
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Global gains are not equal client gains",
+      "start_seconds": 276.833335,
+      "duration_seconds": 33.75,
+      "narration": [
+        "This comparison separates the six clients. The custom policy improves every client's latency relative to first in first out and least recently used.",
+        "But compared with least frequently used, client zero one becomes eight point four percent slower and client zero two becomes one point nine nine percent slower.",
+        "The other clients improve enough to reduce the global average. This answers the fairness question: an overall improvement can make some individuals worse off.",
+        "Clients zero three and zero four still have high latency because many of their requests are for oversized videos."
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Conclusions and submission files",
+      "start_seconds": 310.583335,
+      "duration_seconds": 35.666667,
+      "narration": [
+        "The custom policy succeeds on its chosen latency objective for the tested traces, but it does not win every traffic comparison or benefit every client equally.",
+        "The main lesson is to evaluate request hits, byte hits, latency, and individual clients together.",
+        "These results describe three deterministic traces and exclude the CPU cost of replacement decisions. They are not a universal claim about all web traffic.",
+        "The submission includes the complete source project, experiment scripts and CSVs, separate graphs, the four page technical report, and this prerecorded demonstration."
+      ]
+    }
+  ],
+  "fresh_experiment_csv_hash_matches": 9
+}

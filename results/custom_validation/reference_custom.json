@@ -1,0 +1,64 @@
+{
+  "global": {
+    "policy": "CUSTOM",
+    "capacity_bytes": 102400,
+    "hit_latency_ms": 5.0,
+    "requests": 15,
+    "hits": 4,
+    "misses": 11,
+    "hit_ratio_pct": 26.666666666666668,
+    "requested_bytes": 512000,
+    "hit_bytes": 141312,
+    "byte_hit_ratio_pct": 27.6,
+    "origin_bytes": 370688,
+    "total_response_ms": 1265.0,
+    "average_response_ms": 84.33333333333333,
+    "evictions": 8,
+    "oversized_requests": 0,
+    "average_cache_utilization_pct": 81.2
+  },
+  "clients": [
+    {
+      "policy": "CUSTOM",
+      "client_id": "student-01",
+      "requests": 5,
+      "hits": 2,
+      "misses": 3,
+      "hit_ratio_pct": 40.0,
+      "requested_bytes": 199680,
+      "hit_bytes": 65536,
+      "byte_hit_ratio_pct": 32.82051282051282,
+      "origin_bytes": 134144,
+      "total_response_ms": 435.0,
+      "average_response_ms": 87.0
+    },
+    {
+      "policy": "CUSTOM",
+      "client_id": "student-02",
+      "requests": 5,
+      "hits": 1,
+      "misses": 4,
+      "hit_ratio_pct": 20.0,
+      "requested_bytes": 139264,
+      "hit_bytes": 43008,
+      "byte_hit_ratio_pct": 30.88235294117647,
+      "origin_bytes": 96256,
+      "total_response_ms": 350.0,
+      "average_response_ms": 70.0
+    },
+    {
+      "policy": "CUSTOM",
+      "client_id": "student-03",
+      "requests": 5,
+      "hits": 1,
+      "misses": 4,
+      "hit_ratio_pct": 20.0,
+      "requested_bytes": 173056,
+      "hit_bytes": 32768,
+      "byte_hit_ratio_pct": 18.93491124260355,
+      "origin_bytes": 140288,
+      "total_response_ms": 480.0,
+      "average_response_ms": 96.0
+    }
+  ]
+}

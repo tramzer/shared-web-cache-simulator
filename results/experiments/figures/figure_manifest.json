@@ -1,0 +1,34 @@
+{
+  "matplotlib_version": "3.9.4",
+  "plot_script_sha256": "415f84074eb6d25567a5147f782ee25361f95d60ab7757259396ca42e249850b",
+  "source_csv_sha256": {
+    "global_results.csv": "772ffcbf24bbcce0faaa411a54d8d1cef492784a6fd63e58308b2a701a39d4c8",
+    "per_client_results.csv": "4aef0ce7dfb0e43cb450c83f9cf2a4ec7f3c910cc46479e581e13c059a014b86",
+    "per_resource_results.csv": "f56142bd1e9b7ead2b90457bebedcade47c72dfb5b22e7f9605e490049793d08",
+    "no_cache_baseline.csv": "a044486b4191265d00fddedf5e0c48407462f72ff35adc89dbbe54c0a767efdb",
+    "policy_comparison_5MiB.csv": "7489923f35dfd7d97d62768c50833b213aa530c5f8eb215096cc7214c3828127",
+    "mixed_clients_5MiB.csv": "66efa630d8beaae4ba3d6ee77f60c921449425e680eb2c7c2426e3808266b958",
+    "policy_winners.csv": "6e497d5b59d0b575f53655d38992484a4507470e6281a4f74aae3c624ba7c60c",
+    "custom_vs_standard.csv": "2f74ef6d4be057bb2e348fbc073581cf4c901c1672a688faf4fbd1501277d55b",
+    "mixed_client_changes_5MiB.csv": "ad1fe1e2bdfe06139a8650c2f5421856eb3b85c1bfd7a3aa36219bf635d6396f"
+  },
+  "figures": [
+    "policy_comparison_5MiB.png",
+    "policy_comparison_5MiB.svg",
+    "capacity_hit_ratio_pct.png",
+    "capacity_hit_ratio_pct.svg",
+    "capacity_byte_hit_ratio_pct.png",
+    "capacity_byte_hit_ratio_pct.svg",
+    "capacity_average_response_ms.png",
+    "capacity_average_response_ms.svg",
+    "capacity_origin_bytes.png",
+    "capacity_origin_bytes.svg",
+    "capacity_evictions.png",
+    "capacity_evictions.svg",
+    "capacity_average_cache_utilization_pct.png",
+    "capacity_average_cache_utilization_pct.svg",
+    "mixed_clients_5MiB.png",
+    "mixed_clients_5MiB.svg"
+  ],
+  "axis_note": "Capacity is logarithmic. Percentage units are 0..100. Each panel starts at zero; some maxima vary."
+}

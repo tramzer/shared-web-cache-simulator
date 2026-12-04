@@ -1,0 +1,65 @@
+{
+  "status": "PASS",
+  "submission_file": "complete_submission.zip",
+  "archive_root": "shared-web-cache-simulator",
+  "layout": "One ZIP with source, Makefile, README, HOWTO, data, results, graphs, and report directly inside the project",
+  "nested_archives": 0,
+  "freshly_extracted_build": "PASS",
+  "freshly_extracted_unit_tests": 41,
+  "freshly_extracted_reference_comparisons": 450,
+  "default_make_run": {
+    "policy": "CUSTOM",
+    "workload": "mixed",
+    "capacity_bytes": 5242880,
+    "hits": 2501,
+    "origin_bytes": 13318041600
+  },
+  "make_variable_overrides": "PASS: LFU reference at 102400 bytes",
+  "howto_json_and_step_csv_example": "PASS: 4 hits and 15 step rows",
+  "analysis_make_targets": "dry-run commands verified; existing scripts and outputs preserved",
+  "original_experiment_code_and_data_hashes_preserved": true,
+  "original_principal_experiment_csv_hashes_preserved": 9,
+  "experiment_audit": {
+    "status": "PASS",
+    "configurations": 72,
+    "client_rows": 432,
+    "resource_rows": 1512,
+    "audited_requests": 216000,
+    "no_eviction_oracle_runs": 12,
+    "checks": [
+      "complete unique configuration grid",
+      "every request's cache state and byte limit",
+      "hit/miss consistency and admission",
+      "global and per-client metrics reconstructed from events",
+      "independent first-miss oracle when all cacheable resources fit"
+    ],
+    "reference_field_comparisons": 450
+  },
+  "report": {
+    "pages": 4,
+    "all_pages_visually_reviewed": true,
+    "comparative_figures": 3,
+    "all_five_questions_addressed": true,
+    "byte_identical_to_reviewed_original": true
+  },
+  "demonstration": {
+    "duration_seconds": 346.271333,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "sample_rate_hz": 48000,
+    "synthetic_narration": "macOS Samantha",
+    "chapters_visually_reviewed": 10,
+    "full_audio_and_video_decode": "PASS",
+    "audio_mean_db": -16.0,
+    "audio_peak_db": -1.6,
+    "english_caption_track": true,
+    "srt_caption_intervals_checked": 43,
+    "byte_identical_to_reviewed_original": true
+  },
+  "archive_crc_integrity": "PASS",
+  "submitted_to_course_portal": false
+}

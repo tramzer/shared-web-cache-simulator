@@ -1,0 +1,3 @@
+"python3" -c "import sys; assert sys.version_info >= (3, 9), 'Python 3.9 or newer is required'; print('Python version OK:', sys.version.split()[0])"
+Python version OK: 3.9.6
+"python3" -m compileall -q webcache validate_reference.py analyze_workloads.py run_experiments.py plot_experiments.py diagnose_capacity.py

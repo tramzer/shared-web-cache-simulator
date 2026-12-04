@@ -1,0 +1,58 @@
+SHARED WEB CACHE SIMULATOR: SINGLE ZIP SUBMISSION
+
+Submit complete_submission.zip. It extracts to shared-web-cache-simulator/.
+Every required component is directly inside this one project; there are no
+nested ZIP archives to extract.
+
+Required item                         Location inside the extracted project
+Source code                           webcache/ and top-level Python scripts
+Executable or build instructions       Makefile and HOWTO.md
+Project structure and design choices   README.md and docs/
+Install/build/run instructions         HOWTO.md
+Required resource metadata and traces  data/
+Experimental measurements              results/experiments/ (10 CSVs)
+Workload characterization              results/workloads/ (5 CSVs)
+Experimental comparison graphs        results/experiments/figures/ (8 PNG + 8 SVG)
+Workload graphs                       results/workloads/figures/ (3 PNG + 3 SVG)
+Technical report (3-4 pages)            technical_report.pdf (4 pages)
+
+The demonstration required by the original brief is also included:
+demonstration/demonstration.mp4, with captions, transcript, and chapter timings.
+It is approximately 5:46 and uses synthetic English narration.
+
+QUICK START
+
+Open a terminal in shared-web-cache-simulator/, then run:
+  make build
+  make test
+  make validate
+  make run
+
+Python 3.9+ is required. No native compiler or package installation is needed
+for the simulator. HOWTO.md gives equivalent direct Python commands without
+Make, input formats, all command-line parameters, and optional graph setup.
+The report and graphs are already generated and ready to read.
+
+COVERAGE
+
+Four policies (FIFO, LRU, LFU, CUSTOM), three workloads, six capacities:
+72 configurations, 432 per-client rows, and 1,512 per-resource rows.
+41 unit tests and all 450 supplied reference comparisons pass.
+The experiment audit covers 216,000 requests and 12 no-eviction oracle runs.
+The original data, measured results, report, and video are preserved.
+
+See SUBMISSION_CHECKLIST.md for the requirement mapping and
+submission_validation.json for the packaging checks. CHECKSUMS.sha256 verifies
+the submitted project files; it excludes itself. From the project directory:
+  shasum -a 256 -c CHECKSUMS.sha256
+
+Use the current complete_submission.zip for submission. Earlier numbered
+part archives are checkpoints. The same complete package may also appear under
+the existing shared-web-cache-simulator.zip download name. Only one ZIP upload
+is needed. No course-portal upload has been performed.
+
+UPDATED PRESENTATION
+
+presentation/shared-web-cache-simulator.pptx contains the expanded 18-slide deck.
+The accompanying presentation_script.txt and live_demo_commands.txt match it.
+The GitHub copy of the complete ZIP is submission/complete_submission.zip.

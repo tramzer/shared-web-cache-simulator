@@ -1,0 +1,6 @@
+# Optional authoring dependencies; verified using Python 3.12.
+# The core simulator and experiment runner need only Python 3.9+ standard library.
+-r requirements-analysis.txt
+reportlab==5.1.3
+pypdf==7.2.0
+pillow==13.0.0
