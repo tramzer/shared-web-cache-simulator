@@ -1,6 +1,5 @@
 # Shared Web Cache Simulator
 
-## Current stage: All four parts complete
 
 This project simulates several clients using one shared HTTP cache. It reads the
 provided CSV files and makes no network connections. The simulator implements
@@ -8,12 +7,6 @@ FIFO, LRU, LFU, CUSTOM, all required performance measurements, and reference
 validation. Workload characterization, the custom-policy design, and all 72
 performance experiment configurations are complete.
 
-Submit **one archive, `complete_submission.zip`**. It extracts directly to this
-project, including all source, the `Makefile`, README, dedicated
-[HOWTO](HOWTO.md), input data, experimental CSVs and graphs, and the four-page
-`technical_report.pdf`. The previously requested 5-minute-46-second demonstration
-with synthetic narration and English captions is included in `demonstration/`.
-See [the submission checklist](SUBMISSION_CHECKLIST.md) for the requirement map.
 
 ## Requirements
 
@@ -309,39 +302,4 @@ SUBMISSION_CHECKLIST.md Required final deliverables and packaging
 PROJECT_BRIEF.txt     Original supplied assignment text
 ```
 
-The A–E labels are used only by `validate_reference.py`; the simulator itself
-uses full resource URLs and supports all resources in the input metadata.
 
-## Staged completion plan
-
-1. **Complete:** standard policies, all measurements, command-line interface,
-   and validation against the 100 KiB reference trace.
-2. **Complete:** characterize the three workloads, form performance hypotheses,
-   and design, explain, implement, and test the custom policy.
-3. **Complete:** evaluate all four policies on all three workloads across six
-   capacities, export structured results, and create comparative graphs. Include
-   the required 5 MiB policy comparison and mixed-workload per-client analysis.
-4. **Complete:** four-page technical report, prerecorded demonstration, and final
-   one ZIP containing every required submission component directly in the project.
-
-The brief gives five illustrative capacities but requires six in the final
-submission. The six used are 100 KiB, 500 KiB, 1 MiB, 2 MiB, 5 MiB, and
-10 MiB. They were applied consistently to every policy and workload in Part 3.
-
-## Presentation and submission files
-
-The updated 18-slide presentation uses the purple, pink, and yellow design.
-
-- [PowerPoint presentation](presentation/shared-web-cache-simulator.pptx)
-- [Speaking script](presentation/presentation_script.txt)
-- [Live-demo commands](presentation/live_demo_commands.txt)
-- [Technical report](technical_report.pdf)
-- [Prerecorded demonstration](demonstration/demonstration.mp4)
-- [Complete submission ZIP](submission/complete_submission.zip)
-
-The complete ZIP contains the project, input data, results, figures, report,
-demonstration, and updated presentation materials. The video is the original
-recording; the presentation and script contain the expanded 18-slide explanation.
-
-Team: Tom Gao, Ramina Bolatova, and Jiahua Wang. Responsibilities are allocated
-equally, with Ramina as technical lead.
